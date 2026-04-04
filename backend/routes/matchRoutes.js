@@ -1,14 +1,10 @@
 const express = require('express');
 const router = express.Router();
+const { getRandomMatch } = require('../controllers/matchController');
 
-const auth = require('../middlewares/auth.js'); 
-const { getRandomMatch } = require('../controllers/matchController.js');
 
+const auth = require('../middleware/auth'); 
 
 router.get('/random', auth, getRandomMatch);
-
-router.get('/test', (req, res) => {
-    res.json({ message: "Match Routes are finally connected!" });
-});
 
 module.exports = router;
